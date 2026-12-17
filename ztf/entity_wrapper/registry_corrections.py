@@ -7,7 +7,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import TypeVar
 
-import orjson
+import meteorjson
 
 _Correction = TypeVar("_Correction")
 
@@ -212,11 +212,11 @@ def load_registry_corrections() -> RegistryCorrections:
 
     Raises:
         OSError: If the packaged correction document cannot be read.
-        orjson.JSONDecodeError: If the document is invalid JSON.
+        meteorjson.JSONDecodeError: If the document is invalid JSON.
         ValueError: If the correction shape is invalid.
     """
     path = Path(__file__).with_name("registry_corrections.json")
-    document = orjson.loads(path.read_bytes())
+    document = meteorjson.loads(path.read_bytes())
     return RegistryCorrections(_mapping(document, "registry corrections"))
 
 

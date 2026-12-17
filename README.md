@@ -144,7 +144,7 @@ with two consumer-facing targets: `runtime` (a self-contained image with the `zt
 **Build the runtime image:**
 
 ```bash
-docker build --target runtime -t ztf:2.1.1 .
+docker build --target runtime -t ztf:2.1.2 .
 ```
 
 **Run against a project on the host** (mount your `input.yml`, `global.yml`, `state.yml`, and `ztfvars.yml` into the container's working directory):
@@ -152,10 +152,10 @@ docker build --target runtime -t ztf:2.1.1 .
 ```bash
 docker run --rm -it \
   -v "$PWD:/home/ztf" \
-  ztf:2.1.1 plan
+  ztf:2.1.2 plan
 ```
 
-The image's entrypoint is already `ztf`, the working directory is `/home/ztf`, and it runs as a non-root `ztf` user. Append any subcommand and flags after the image name (e.g. `ztf:2.1.1 apply --auto-approve`).
+The image's entrypoint is already `ztf`, the working directory is `/home/ztf`, and it runs as a non-root `ztf` user. Append any subcommand and flags after the image name (e.g. `ztf:2.1.2 apply --auto-approve`).
 
 **Pass secrets via env file or a read-only** `ztfvars.yml` **mount:**
 
@@ -164,7 +164,7 @@ docker run --rm -it \
   --env-file .env \
   -v "$PWD:/home/ztf" \
   -v "$PWD/ztfvars.yml:/home/ztf/ztfvars.yml:ro" \
-  ztf:2.1.1 apply
+  ztf:2.1.2 apply
 ```
 
 **Dark-site / offline wheel bundle.** Build the `wheels-export` target on a connected machine, then `pip install --no-index` from the exported wheels on the air-gapped target:

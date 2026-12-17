@@ -12,7 +12,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
-import orjson
+import meteorjson
 import yaml
 
 _DATA_TOKEN = re.compile(r"\{data\.[^{}]+\}")
@@ -168,7 +168,7 @@ def run_entity_registry_migration(
     )
     report_path = input_path.with_name("entity-registry-migration-report.json")
     _atomic_write_bytes(
-        report_path, orjson.dumps(report, option=orjson.OPT_INDENT_2) + b"\n"
+        report_path, meteorjson.dumps(report, option=meteorjson.OPT_INDENT_2) + b"\n"
     )
     return report
 
@@ -737,7 +737,7 @@ def _domains(document: dict[str, Any]) -> dict[str, dict[str, Any]]:
 
 def _load_correction_document() -> dict[str, object]:
     path = Path(__file__).parent / "entity_wrapper/registry_corrections.json"
-    return _mapping(orjson.loads(path.read_bytes()), "registry corrections")
+    return _mapping(meteorjson.loads(path.read_bytes()), "registry corrections")
 
 
 def _write_review_siblings(

@@ -137,13 +137,13 @@ class TestLoadCompatMapCache:
         assert first is second
 
     def test_import_error_fallback(self, _patch_compat_map: Path) -> None:
-        """When orjson import fails, json fallback is used."""
+        """When meteorjson import fails, json fallback is used."""
         import ztf.entity_wrapper.entity_map as mod
 
         mod._compat_cache = None
         with (
-            patch.dict("sys.modules", {"orjson": None}),
-            patch("builtins.__import__", side_effect=_import_no_orjson),
+            patch.dict("sys.modules", {"meteorjson": None}),
+            patch("builtins.__import__", side_effect=_import_no_meteorjson),
         ):
             result = mod._load_compat_map()
         assert "clustermgmt" in result
@@ -164,10 +164,10 @@ class TestGetOperationSchemaEdge:
         del mod.entity_map["_test_entity"]
 
 
-def _import_no_orjson(name, *args, **kwargs):
-    """Import hook that blocks orjson."""
-    if name == "orjson":
-        raise ImportError("no orjson")
+def _import_no_meteorjson(name, *args, **kwargs):
+    """Import hook that blocks meteorjson."""
+    if name == "meteorjson":
+        raise ImportError("no meteorjson")
     return original_import(name, *args, **kwargs)
 
 

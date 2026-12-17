@@ -2,13 +2,13 @@
 
 from pathlib import Path
 
-import orjson
+import meteorjson
 
 
 def test_registry_migration_document_covers_every_correction() -> None:
     """Each generated correction names its source and replacement in docs."""
     project_root = Path(__file__).resolve().parents[1]
-    corrections = orjson.loads(
+    corrections = meteorjson.loads(
         (project_root / "ztf/entity_wrapper/registry_corrections.json").read_bytes()
     )
     documentation = (project_root / "docs/entity-registry-migration.md").read_text(

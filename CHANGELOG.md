@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [2.1.2] - 2026-12-14
+
+Security fix. No changes to the framework, configuration, or state format.
+
+### Security
+
+- Replace `orjson` with `meteorjson`, Trail of Bits' API-compatible fork.
+`orjson` 3.10.6 through 3.13.0 has unpatched vulnerabilities that allow
+code execution when serializing untrusted data and let crafted JSON keys
+overwrite other keys through its key cache (CVE-2026-111182,
+CVE-2026-111186, CVE-2026-111189, CVE-2026-120505, CVE-2026-120506).
+- Generated helper examples no longer show a real default CVM password in
+the commented credentials hint; they show `<username>:<password>`.
+
 ## [2.1.1] - 2026-11-02
 
 Packaging fix. No changes to the framework, configuration, or state format.

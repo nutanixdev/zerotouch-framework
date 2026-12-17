@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
-import orjson
+import meteorjson
 
 
 @dataclass(frozen=True, slots=True)
@@ -206,11 +206,11 @@ def load_runtime_catalog() -> RuntimeCatalog:
 
     Raises:
         OSError: If the packaged catalog cannot be read.
-        orjson.JSONDecodeError: If the catalog is invalid JSON.
+        meteorjson.JSONDecodeError: If the catalog is invalid JSON.
         ValueError: If the catalog shape is invalid.
     """
     path = Path(__file__).with_name("entity_catalog.json")
-    document = orjson.loads(path.read_bytes())
+    document = meteorjson.loads(path.read_bytes())
     return RuntimeCatalog(_mapping(document, "entity catalog"))
 
 

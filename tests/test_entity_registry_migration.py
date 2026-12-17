@@ -2,7 +2,7 @@
 
 from copy import deepcopy
 
-import orjson
+import meteorjson
 import pytest
 import yaml
 from click.testing import CliRunner
@@ -232,7 +232,7 @@ def test_migration_cli_dry_run_writes_review_siblings(tmp_path) -> None:
     migrated_state = tmp_path / "state.entity-registry-migrated.yml"
     assert migrated_input.is_file()
     assert migrated_state.is_file()
-    report = orjson.loads(
+    report = meteorjson.loads(
         (tmp_path / "entity-registry-migration-report.json").read_bytes()
     )
     assert report["mode"] == "dry_run"
