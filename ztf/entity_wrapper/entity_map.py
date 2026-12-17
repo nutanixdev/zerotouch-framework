@@ -45,10 +45,10 @@ def _load_compat_map() -> dict[str, Any]:
         _compat_cache = {}
         return _compat_cache
     try:
-        import orjson
+        import meteorjson
 
         with open(_COMPAT_MAP_PATH, "rb") as fh:
-            _compat_cache = orjson.loads(fh.read())
+            _compat_cache = meteorjson.loads(fh.read())
     except ImportError:
         with open(_COMPAT_MAP_PATH, encoding="utf-8") as fh:
             _compat_cache = json.load(fh)

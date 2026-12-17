@@ -8,7 +8,7 @@ previously-reviewed plan still applies safely:
 * a **state hash** (sha256 of the canonical-JSON loaded state)
 * the ZTF version and a schema version for forward compatibility
 
-The serialized format is canonical JSON (orjson with sorted keys) so a
+The serialized format is canonical JSON (meteorjson with sorted keys) so a
 ``plan --out`` followed by an immediate ``plan --out`` against the same
 inputs produces byte-identical files, which is the property the team
 workflow relies on for peer review and audit.
@@ -26,7 +26,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-import orjson
+import meteorjson
 
 import ztf
 
@@ -59,7 +59,7 @@ class PlanFile:
 def _canonical_json(payload: Any) -> bytes:
     """Serialize *payload* to canonical (sorted-keys) JSON bytes.
 
-    Uses :mod:`orjson` per project rules.  ``OPT_SORT_KEYS`` guarantees
+    Uses :mod:`meteorjson` per project rules.  ``OPT_SORT_KEYS`` guarantees
     that dicts with the same logical content produce identical bytes
     regardless of insertion order, which is what makes the plan-file
     hashes deterministic.
@@ -67,9 +67,9 @@ def _canonical_json(payload: Any) -> bytes:
     ``OPT_NON_STR_KEYS`` is set so resource maps containing integer or
     other non-string keys (rare but legal in plan output) don't raise.
     """
-    return orjson.dumps(
+    return meteorjson.dumps(
         payload,
-        option=orjson.OPT_SORT_KEYS | orjson.OPT_NON_STR_KEYS,
+        option=meteorjson.OPT_SORT_KEYS | meteorjson.OPT_NON_STR_KEYS,
         default=str,
     )
 
@@ -78,7 +78,7 @@ def hash_payload(payload: Any) -> str:
     """Return the sha256 hex digest of *payload* as canonical JSON.
 
     Suitable for the ``input_hash`` and ``state_hash`` fields of the
-    plan file.  ``str`` is used as the orjson fallback so non-JSON-able
+    plan file.  ``str`` is used as the meteorjson fallback so non-JSON-able
     objects (paths, sets) hash by their string repr rather than raising.
     """
     return hashlib.sha256(_canonical_json(payload)).hexdigest()
@@ -174,8 +174,8 @@ def read_plan_file(path: str | Path) -> PlanFile:
     if not src.is_file():
         raise PlanFileError(f"Plan file not found: {src}")
     try:
-        payload = orjson.loads(src.read_bytes())
-    except orjson.JSONDecodeError as exc:
+        payload = meteorjson.loads(src.read_bytes())
+    except meteorjson.JSONDecodeError as exc:
         raise PlanFileError(f"Plan file '{src}' is not valid JSON: {exc}") from exc
 
     if not isinstance(payload, dict):

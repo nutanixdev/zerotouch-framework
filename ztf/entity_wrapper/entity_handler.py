@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 import inflect
-import orjson
+import meteorjson
 import urllib3
 from ntnx_prism_py_client.models.prism.v4.config.TaskStatus import TaskStatus
 
@@ -178,7 +178,7 @@ def _load_compat_map(
         return _compat_map_cache
 
     with open(map_path, "rb") as fh:
-        _compat_map_cache = orjson.loads(fh.read())
+        _compat_map_cache = meteorjson.loads(fh.read())
 
     return _compat_map_cache
 

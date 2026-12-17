@@ -11,7 +11,7 @@ from copy import deepcopy
 from datetime import datetime, timezone
 from pathlib import Path
 
-import orjson
+import meteorjson
 import pytest
 import yaml
 from click.testing import CliRunner
@@ -49,7 +49,7 @@ class TestHashPayload:
 
     def test_hash_handles_non_jsonable_values(self) -> None:
         # ``Path`` objects are common in resolved configs (template
-        # paths). orjson's ``default=str`` lets them hash without raise.
+        # paths). meteorjson's ``default=str`` lets them hash without raise.
         hash_payload({"p": Path("/tmp/x")})
 
 
@@ -182,14 +182,14 @@ class TestReadPlanFileErrors:
 
     def test_missing_field_raises(self, tmp_path: Path) -> None:
         path = tmp_path / "incomplete.json"
-        path.write_bytes(orjson.dumps({"schema_version": 1}))
+        path.write_bytes(meteorjson.dumps({"schema_version": 1}))
         with pytest.raises(PlanFileError, match="missing required field"):
             read_plan_file(path)
 
     def test_schema_version_mismatch_raises(self, tmp_path: Path) -> None:
         path = tmp_path / "future.json"
         path.write_bytes(
-            orjson.dumps(
+            meteorjson.dumps(
                 {
                     "schema_version": PLAN_FILE_SCHEMA_VERSION + 99,
                     "ztf_version": "9.9.9",
@@ -206,7 +206,7 @@ class TestReadPlanFileErrors:
     def test_non_object_operations_raises(self, tmp_path: Path) -> None:
         path = tmp_path / "bad_ops.json"
         path.write_bytes(
-            orjson.dumps(
+            meteorjson.dumps(
                 {
                     "schema_version": PLAN_FILE_SCHEMA_VERSION,
                     "ztf_version": "x",

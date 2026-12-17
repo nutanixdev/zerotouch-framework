@@ -13,7 +13,7 @@ Third-party dependencies:
   json5            - Apache-2.0    - https://github.com/dpranke/pyjson5
   requests         - Apache-2.0    - https://requests.readthedocs.io/
   PyYAML           - MIT           - https://pyyaml.org/
-  orjson           - Apache-2.0    - https://github.com/ijl/orjson
+  meteorjson       - MPL-2.0 AND (Apache-2.0 OR MIT) - https://github.com/trailofbits/meteorjson
 
   ntnx-aiops-py-client           - Nutanix SDK - https://developers.nutanix.com/
   ntnx-clustermgmt-py-client     - Nutanix SDK - https://developers.nutanix.com/

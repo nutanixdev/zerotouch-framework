@@ -849,7 +849,7 @@ def _generate_custom_helper_yaml(
     lines.append("# Define credentials in global.yml under vault.local:")
     lines.append("#   vault:")
     lines.append("#     local:")
-    lines.append('#       cvm_creds: "nutanix:nutanix/4u"')
+    lines.append('#       cvm_creds: "<username>:<password>"')
     lines.append("")
 
     return "\n".join(lines) + "\n"

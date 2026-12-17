@@ -21,11 +21,11 @@ from typing import Any
 import pytest
 
 try:
-    import orjson
+    import meteorjson
 
     def _load_json(path: str) -> dict:
         with open(path, "rb") as fh:
-            return orjson.loads(fh.read())
+            return meteorjson.loads(fh.read())
 except ImportError:
     import json
 
